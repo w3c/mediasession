@@ -621,29 +621,29 @@ platform UI or media keys, thereby improving the user experience.
         session actions</a>.
       </li>
       <li>
+        Optionally, if the <a>active media session</a> is not null:
+        <ol>
+          <li>
+            If the <a>active media session</a>'s <a>actual playback
+            state</a> is <a enum-value
+            for="MediaSessionPlaybackState">playing</a>, remove <a
+            enum-value for=MediaSessionAction>play</a> from <var>available
+            actions</var>.
+          </li>
+          <li>
+            Otherwise, remove <a enum-value
+            for=MediaSessionAction>pause</a> from <var>available
+            actions</var>.
+          </li>
+        </ol>
+      </li>
+      <li>
         For each <a>media session action source</a> <var>source</var>, run the
         following substeps:
         <ol>
           <li>
             Let <var>source actions</var> be a copy of <var>available
             actions</var>.
-          </li>
-          <li>
-            Optionally, if the <a>active media session</a> is not null:
-            <ol>
-              <li>
-                If the <a>active media session</a>'s <a>actual playback
-                state</a> is <a enum-value
-                for="MediaSessionPlaybackState">playing</a>, remove <a
-                enum-value for=MediaSessionAction>play</a> from <var>source
-                actions</var>.
-              </li>
-              <li>
-                Otherwise, remove <a enum-value
-                for=MediaSessionAction>pause</a> from <var>source
-                actions</var>.
-              </li>
-            </ol>
           </li>
           <li>
             If the <var>source</var> is a UI element created by the user
