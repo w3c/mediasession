@@ -621,39 +621,31 @@ platform UI or media keys, thereby improving the user experience.
         session actions</a>.
       </li>
       <li>
-        For each <a>media session action source</a> <var>source</var>, run the
-        following substeps:
+        Optionally, if the <a>active media session</a> is not null:
         <ol>
           <li>
-            Optionally, if the <a>active media session</a> is not null:
-            <ol>
-              <li>
-                If the <a>active media session</a>'s <a>actual playback
-                state</a> is <a enum-value
-                for="MediaSessionPlaybackState">playing</a>, remove <a
-                enum-value for=MediaSessionAction>play</a> from <var>available
-                actions</var>.
-              </li>
-              <li>
-                Otherwise, remove <a enum-value
-                for=MediaSessionAction>pause</a> from <var>available
-                actions</var>.
-              </li>
-            </ol>
+            If the <a>active media session</a>'s <a>actual playback
+            state</a> is <a enum-value
+            for="MediaSessionPlaybackState">playing</a>, remove <a
+            enum-value for=MediaSessionAction>play</a> from <var>available
+            actions</var>.
           </li>
           <li>
-            If the <var>source</var> is a UI element created by the user
-            agent, it MAY remove some elements from <var>available
-            actions</var> if there are too many of them compared to the
-            available space.
-          </li>
-          <li>
-            Notify the <var>source</var> with the updated list of
-            <var>available actions</var>.
+            Otherwise, remove <a enum-value
+            for=MediaSessionAction>pause</a> from <var>available
+            actions</var>.
           </li>
         </ol>
       </li>
+      <li>
+        For each <a>media session action source</a> <var>source</var>,
+        notify <var>source</var> with a copy of <var>available actions</var>.
+      </li>
     </ol>
+    <p class=note>
+      A user agent's UI can show fewer actions than it receives. For example,
+      a compact UI might omit controls that do not fit in the available space.
+    </p>
   </section>
 
   <section>
