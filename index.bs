@@ -713,15 +713,13 @@ platform UI or media keys, thereby improving the user experience.
     </p>
     <ul>
       <li>
-        Set <var>time elapsed</var> to the system time in seconds minus the
+        Let <var>time elapsed</var> be the system time in seconds minus the
         <a>last position updated time</a>.
       </li>
       <li>
-        Mutliply <var>time elapsed</var> with <a>actual playback rate</a>.
-      </li>
-      <li>
-        Set <var>position</var> to <var>time elapsed</var> added to
-        <a>last reported playback position</a>.
+        Let <var>position</var> be the <a>last reported playback position</a>
+        plus the product of <var>time elapsed</var> and the
+        <a>actual playback rate</a>.
       </li>
       <li>
         If <var>position</var> is less than zero, return zero.
@@ -1508,7 +1506,7 @@ and duration.
 
 The <dfn dict-member for="MediaPositionState">duration</dfn> <a>dictionary
 member</a>
-is used to specify the <a>duration</a> in seconds. It should always be positive
+is used to specify the <a>duration</a> in seconds. It should always be non-negative
 and positive infinity can be used to indicate media without a defined end such
 as live playback.
 
@@ -1521,7 +1519,7 @@ zero.
 The <dfn dict-member for="MediaPositionState">position</dfn> <a>dictionary
 member</a>
 is used to specify the <a>last reported playback position</a> in seconds. It
-should always be positive.
+should always be non-negative.
 
 <h2 id="the-mediasessionactiondetails-dictionary">The
 {{MediaSessionActionDetails}} dictionary</h2>
