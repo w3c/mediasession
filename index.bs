@@ -1744,6 +1744,7 @@ media session</a>.
   finishes.
 
   <pre class="lang-javascript">
+    const adOrigin = "https://example.com";
     var adFrame;
     var audio = document.createElement("audio");
     audio.src = "foo.mp3";
@@ -1758,26 +1759,30 @@ media session</a>.
     // This method will be called when the page wants to play some ad.
     function pauseAudioAndPlayAd() {
       audio.pause();
-      navigator.mediaSession.playbackState = "playing";
       setUpAdFrame();
-      adFrame.contentWindow.postMessage("play_ad");
-      navigator.mediaSession.setActionHandler("pause", pauseAd);
     }
 
     function pauseAd() {
-      adFrame.contentWindow.postMessage("pause_ad");
+      adFrame.contentWindow.postMessage("pause_ad", adOrigin);
       navigator.mediaSession.playbackState = "paused";
       navigator.mediaSession.setActionHandler("play", resumeAd);
     }
 
     function resumeAd() {
-      adFrame.contentWindow.postMessage("resume_ad");
+      adFrame.contentWindow.postMessage("resume_ad", adOrigin);
       navigator.mediaSession.playbackState = "playing";
       navigator.mediaSession.setActionHandler("pause", pauseAd);
     }
 
     window.onmessage = function(e) {
-      if (e.data === "ad finished") {
+      if (!adFrame || e.source !== adFrame.contentWindow || e.origin !== adOrigin) return;
+
+      // The ad sends "ad ready" after installing its message listener.
+      if (e.data === "ad ready") {
+        navigator.mediaSession.playbackState = "playing";
+        adFrame.contentWindow.postMessage("play_ad", adOrigin);
+        navigator.mediaSession.setActionHandler("pause", pauseAd);
+      } else if (e.data === "ad finished") {
         removeAdFrame();
         navigator.mediaSession.playbackState = "none";
         resetActionHandlers();
@@ -1786,12 +1791,13 @@ media session</a>.
 
     function setUpAdFrame() {
       adFrame = document.createElement("iframe");
-      adFrame.src = "https://example.com/ad-iframe.html";
+      adFrame.src = adOrigin + "/ad-iframe.html";
       document.body.appendChild(adFrame);
     }
 
     function removeAdFrame() {
       adFrame.remove();
+      adFrame = null;
     }
   </pre>
 </div>
