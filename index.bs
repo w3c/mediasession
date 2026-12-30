@@ -298,22 +298,22 @@ platform UI or media keys, thereby improving the user experience.
         <dfn>preferred artwork image</dfn> from <var>metadata</var>'s
         {{MediaMetadata/artwork}} of the <a>active media session</a>.
       </li>
-      <li>Let <var>request</var> be a new [=request=] whose [=request/URL=] is the
+      <li>Let <var>request</var> be a new [=/request=] whose [=request/URL=] is the
         <a>preferred artwork image</a>'s {{MediaImage/src}}, [=request/destination=]
         is "image", [=request/mode=] is "no-cors", [=request/credentials mode=] is "include",
         and whose [=request/use-URL-credentials flag=] is set.
       </li>
       <li>
-        [=Fetch=] <var>request</var> with  the following steps executed
+        [=Fetch=] <var>request</var> with the following steps executed
         as the fetch's [=processResponse=] algorithm.
         <ol>
-	  <li>
-            Let <var>response</var> be the [=response=] given to the fetch's
+          <li>
+            Let <var>response</var> be the [=/response=] given to the fetch's
             [=processResponse=] algorithm.
           </li>
           <li>
             If <var>response</var>'s [=response/type=] is not
-            {{ResponseType/"error"}}, attempt to decode <var>response</var>'s [=body=] as an
+            {{ResponseType/"error"}}, attempt to decode <var>response</var>'s [=response/body=] as an
             image.
           </li>
           <li>
