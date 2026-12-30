@@ -1127,7 +1127,7 @@ dictionary MediaMetadataInit {
 <p>
   A {{MediaMetadata}} has an associated sequence of <dfn
   for="MediaMetadata">artwork images</dfn>, which is a sequence of type
-  {{MediaImage}}. A {{MediaMetadata}} also has has an associated <dfn
+  {{MediaImage}}. A {{MediaMetadata}} also has an associated <dfn
   for="MediaMetadata">
   converted artwork images</dfn> which is initially <code>undefined</code>.
 </p>
