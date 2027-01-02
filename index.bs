@@ -387,7 +387,7 @@ platform UI or media keys, thereby improving the user experience.
       </li>
       <li>
         <dfn enum-value for=MediaSessionAction>nexttrack</dfn>: the action's
-        intent is to move to the playback to the next item in the playlist if
+        intent is to move the playback to the next item in the playlist if
         the playback has a notion of playlist.
       </li>
       <li>
